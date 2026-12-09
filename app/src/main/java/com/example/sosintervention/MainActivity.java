@@ -46,6 +46,32 @@ public class MainActivity extends AppCompatActivity {
         // 4) n3mrou adaptateur mara 1 mb3id norbtouh b  ListView
         adapter = new ExpertAdapter(this, listeAffichee);
         listViewExperts.setAdapter(adapter);
+        // 5) الفلتر: كي نعمل check/uncheck نحدّثو القائمة على نفس الأدابتور
+        cbDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            filtrerExperts(isChecked);
+        });
+    }
+    // دالة الفلترة: ما نعملوش new ExpertAdapter، نبدّلو محتوى القائمة برك
+    private void filtrerExperts(boolean seulementDisponibles) {
+
+        // 1) نفرّغو القائمة المعروضة (الأدابتور يستعمل نفس الليست)
+        adapter.clear();
+
+        // 2) نعمّروها من القائمة الكاملة
+        if (seulementDisponibles) {
+            // نزيدو برك الخبراء المتاحين
+            for (Expert e : listeComplete) {
+                if (e.isEstDisponible()) {
+                    adapter.add(e);
+                }
+            }
+        } else {
+            // نزيدو الكل
+            adapter.addAll(listeComplete);
+        }
+
+        // 3) نعلمو الـ ListView أن البيانات تبدّلت
+        adapter.notifyDataSetChanged();
     }
 
     // t3mir les experts selon le filtre
